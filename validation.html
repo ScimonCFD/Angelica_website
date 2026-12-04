@@ -103,8 +103,8 @@
             <tr><td><span class="tag tag-no">not validated</span></td><td>No external check; recorded with the reason.</td></tr>
           </table></div>
           <p class="section-intro">
-            Of 195 checks collected in the manual: 100 consistency, 33 analytical,
-            17 read in a source, 12 secondary sources, 6 regression, 6 not validated,
+            Of 196 checks collected in the manual: 100 consistency, 33 analytical,
+            18 read in a source, 12 secondary sources, 6 regression, 6 not validated,
             19 that cite a value without saying whether it was read, and 2 from memory.
           </p>
         </section>
@@ -126,6 +126,7 @@
             <tr><td>Methanol inhibitor, 5&ndash;50 %, 3&ndash;13 MPa</td><td>Semenov et al. 2024 (same laboratory as the fit data, so not independent)</td><td>depression error &le; 0.07 K at 5 % to 1.39 K at 50 %; unsafe side above ~7 MPa</td></tr>
             <tr><td>Water saturation pressure, 1&ndash;91 &deg;C</td><td>NIST WebBook (IAPWS-95)</td><td>&le; 7.2&middot;10<sup>&minus;5</sup> relative</td></tr>
             <tr><td>EPANET 2.2 tutorial network with pump</td><td>EPANET 2.2 manual, Appendix C, Listing 2 (published output of another solver)</td><td>pressures within 0.212 psi, heads 0.022 ft, flows 0.075 gpm</td></tr>
+            <tr><td>Beggs-Brill liquid holdup, horizontal air&ndash;water, 80.5 mm</td><td>das Neves et al. 2025, <em>Data in Brief</em> 63, 112117</td><td>&minus;0.146 to +0.038; mean &minus;0.043 (under-predicted)</td></tr>
             <tr><td>Field-unit conversion factors</td><td>NIST SP 811, Appendix B.8</td><td>within half a unit in the 7th digit</td></tr>
           </table></div>
         </section>
@@ -142,7 +143,8 @@
             <tr><td>EPANET 2.2 tutorial network with pump</td><td>EPANET 2.2 manual, Appendix C report (another solver's output): pressures within 0.21 psi, flows within 0.075 gpm</td><td><span class="tag tag-src">read in source</span></td></tr>
             <tr><td>Hanoi network (32 nodes)</td><td>Stored baseline: the reference heads and flows were produced by Angelica (the paper publishes none)</td><td><span class="tag tag-reg">regression</span></td></tr>
             <tr><td>Gas pipelines</td><td>P&sup2; equation, series midpoint &radic;((P&#8321;&sup2;+P&#8322;&sup2;)/2)</td><td><span class="tag tag-ana">analytical</span></td></tr>
-            <tr><td>Black-oil PVT and Beggs-Brill</td><td>Formula reproduction; enthalpy vs NIST (above). Brill &amp; Mukherjee example only from memory</td><td><span class="tag tag-con">consistency</span></td></tr>
+            <tr><td>Black-oil PVT</td><td>Formula reproduction; enthalpy vs NIST (above)</td><td><span class="tag tag-con">consistency</span></td></tr>
+            <tr><td>Beggs-Brill multiphase flow</td><td>Horizontal holdup vs measured air&ndash;water data (under-predicted, mean &minus;0.043); pressure gradient and inclined flow not compared</td><td><span class="tag tag-src">read in source</span> (holdup)</td></tr>
             <tr><td>Wells (Hagedorn-Brown, Gray, Ramey, IPR, gas lift)</td><td>Hand calculations from secondary sources; no measured well data</td><td><span class="tag tag-sec">secondary source</span></td></tr>
             <tr><td>Compositional flash and phase envelope</td><td>Pure-methane NIST values cited in a test (read status not stated); mixtures not validated</td><td><span class="tag tag-no">not validated</span> (mixtures)</td></tr>
             <tr><td>Hydrate curves</td><td>Quadruple points within 7.3 % / 0.8 K (secondary); methane vs Semenov 2024 (above)</td><td><span class="tag tag-src">read in source</span></td></tr>
@@ -161,7 +163,7 @@
             <h2>What has no external check, and every recorded discrepancy.</h2>
           </div>
           <ul class="vlist">
-            <li>Natural-gas hydrate curves, multiphase pipes (Beggs-Brill), well correlations, gas lift, compositional wells, separators, regulators and compressors: no comparison with measured data &mdash; the worked examples that would close this are not in the repository.</li>
+            <li>Multicomponent natural-gas hydrate curves, Beggs-Brill pressure gradient and inclined or oil&ndash;gas flow, well correlations, gas lift, compositional wells, separators, regulators and compressors: no comparison with measured data &mdash; the worked examples that would close this are not in the repository.</li>
             <li>Hydrate model: 0.6&ndash;0.9 K too cold for pure methane and up to 1.6 K for a methane&ndash;propane mixture at high pressure (unsafe side); multicomponent natural gases not validated; CO&#8322; above ~40 MPa about 9 K low at 100 MPa; methane hydration number 5.895 against 6.04 &plusmn; 0.03 measured.</li>
             <li>Inhibitors: fitted with methane only; above 13 MPa the model's depression keeps growing while the measured one is flat (likely unsafe); MEG checked only within its own dataset.</li>
             <li>Water content uses ideal vapour (underestimates at high pressure); the undersaturated hydrate check is estimated 0.6&ndash;2 K warm (safe side).</li>
