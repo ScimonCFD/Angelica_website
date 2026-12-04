@@ -103,8 +103,8 @@
             <tr><td><span class="tag tag-no">not validated</span></td><td>No external check; recorded with the reason.</td></tr>
           </table></div>
           <p class="section-intro">
-            Of 193 checks collected in the manual: 100 consistency, 33 analytical,
-            15 read in a source, 12 secondary sources, 6 regression, 6 not validated,
+            Of 195 checks collected in the manual: 100 consistency, 33 analytical,
+            17 read in a source, 12 secondary sources, 6 regression, 6 not validated,
             19 that cite a value without saying whether it was read, and 2 from memory.
           </p>
         </section>
@@ -121,6 +121,8 @@
             <tr><td>Black-oil enthalpy, (&part;h/&part;P)<sub>T</sub> of water</td><td>NIST WebBook (IAPWS-95), 10 MPa</td><td>&minus;1.9 to &minus;2.8 %</td></tr>
             <tr><td>Methane solubility in water (hydrate model)</td><td>B&ouml;ttger, Kamps &amp; Maurer 2016, NIST ThermoML, 13 points</td><td>&minus;4.1 to +3.5 %, all inside each point's uncertainty</td></tr>
             <tr><td>Methane hydrate, pure water, 274&ndash;289 K</td><td>Semenov et al. 2024, <em>Data in Brief</em> 53, 110138</td><td>model 0.60&ndash;0.91 K too cold</td></tr>
+            <tr><td>Methane + 4.34 % propane hydrate (sII), 1&ndash;9.6 MPa</td><td>Semenov et al. 2023, <em>Data in Brief</em> 49, 109303</td><td>up to +0.29 K near 1 MPa, &minus;1.57 K at 9.6 MPa: beyond 1 K above ~5 MPa (cold, unsafe side)</td></tr>
+            <tr><td>CO&#8322; hydrate, 1.3&ndash;4.5 MPa</td><td>Semenov et al. 2022, <em>Data in Brief</em> 42, 108289</td><td>+0.05 to +0.32 K</td></tr>
             <tr><td>Methanol inhibitor, 5&ndash;50 %, 3&ndash;13 MPa</td><td>Semenov et al. 2024 (same laboratory as the fit data, so not independent)</td><td>depression error &le; 0.07 K at 5 % to 1.39 K at 50 %; unsafe side above ~7 MPa</td></tr>
             <tr><td>Water saturation pressure, 1&ndash;91 &deg;C</td><td>NIST WebBook (IAPWS-95)</td><td>&le; 7.2&middot;10<sup>&minus;5</sup> relative</td></tr>
             <tr><td>EPANET 2.2 tutorial network with pump</td><td>EPANET 2.2 manual, Appendix C, Listing 2 (published output of another solver)</td><td>pressures within 0.212 psi, heads 0.022 ft, flows 0.075 gpm</td></tr>
@@ -160,7 +162,7 @@
           </div>
           <ul class="vlist">
             <li>Natural-gas hydrate curves, multiphase pipes (Beggs-Brill), well correlations, gas lift, compositional wells, separators, regulators and compressors: no comparison with measured data &mdash; the worked examples that would close this are not in the repository.</li>
-            <li>Hydrate model: 0.6&ndash;0.9 K too cold for pure methane; CO&#8322; above ~40 MPa about 9 K low at 100 MPa; methane hydration number 5.895 against 6.04 &plusmn; 0.03 measured.</li>
+            <li>Hydrate model: 0.6&ndash;0.9 K too cold for pure methane and up to 1.6 K for a methane&ndash;propane mixture at high pressure (unsafe side); multicomponent natural gases not validated; CO&#8322; above ~40 MPa about 9 K low at 100 MPa; methane hydration number 5.895 against 6.04 &plusmn; 0.03 measured.</li>
             <li>Inhibitors: fitted with methane only; above 13 MPa the model's depression keeps growing while the measured one is flat (likely unsafe); MEG checked only within its own dataset.</li>
             <li>Water content uses ideal vapour (underestimates at high pressure); the undersaturated hydrate check is estimated 0.6&ndash;2 K warm (safe side).</li>
             <li>Laminar/turbulent friction jump at Re 2300 and black-oil viscosity below 21.1 &deg;C: open decisions, recorded with options and numbers.</li>
